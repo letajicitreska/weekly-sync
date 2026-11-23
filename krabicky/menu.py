@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, time as dtime
 from zoneinfo import ZoneInfo
 
 API = "https://europe-central2-food-checkout-1.cloudfunctions.net/api-storefront/menu?weekNumber={}"
-PROGRAM = "pp"      # Protein (sm = s masem, bm = bez masa)
+PROGRAM = "bm"      # Bez masa (pp = Protein, sm = s masem)
 KCAL = "2500"
 TOPIC = os.environ["NTFY_TOPIC"]  # tajná hodnota v nastavení repa, nikdy nevypisovat
 LINK = "https://www.berukrabicky.cz/jidelnicek"
@@ -113,7 +113,7 @@ def main():
         print("Menu nenalezeno.")
         return
     lines = [f"{m['mealType']}: {m['food'].strip()}" for _, m in sorted(meals.items(), key=lambda kv: int(kv[0]))]
-    notify(f"Zítra ({label}) – Protein {KCAL} kcal", "\n".join(lines))
+    notify(f"Zítra ({label}) – Bez masa {KCAL} kcal", "\n".join(lines))
     print("Menu nalezeno, počet jídel:", len(lines))
 
 
